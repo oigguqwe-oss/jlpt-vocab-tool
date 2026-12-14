@@ -18,7 +18,10 @@ spaced-review queue.
 需要 Python 3.10+，無第三方相依。
 
 ```bash
-# 準備你自己的單字檔（CSV 或 JSON，格式見 examples/words.csv）
+# 從你自己的 Anki 牌組匯入（.apkg -> words.json）
+python -m jlpt_vocab.cli import-apkg my-deck.apkg --out words.json
+
+# 或準備你自己的單字檔（CSV 或 JSON，格式見 examples/words.csv）
 python -m jlpt_vocab.cli --words examples/words.csv next
 python -m jlpt_vocab.cli --words examples/words.csv answer mastered
 python -m jlpt_vocab.cli --words examples/words.csv stats
@@ -36,7 +39,7 @@ python -m pytest tests/
 
 ## Roadmap
 
-- [ ] Anki .apkg 直接匯入
+- [x] Anki .apkg 直接匯入
 - [ ] 例句難字自動標振假名
 - [ ] TTS 語音推播
 - [ ] Telegram / LINE 推播整合
